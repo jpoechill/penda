@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Fraunces, Source_Sans_3 } from "next/font/google";
 import { GoogleTagManager } from "@next/third-parties/google";
+import ConsentBanner from "./components/ConsentBanner";
 import ConsultationPrompt from "./components/ConsultationPrompt";
 import GtmRouteTracker from "./components/GtmRouteTracker";
 import JsonLd from "./components/JsonLd";
+import PhoneClickTracker from "./components/PhoneClickTracker";
+import { CONSENT_DEFAULT_SCRIPT } from "./lib/consent";
 import { GTM_ID } from "./lib/gtm";
 import {
   SITE_KEYWORDS,
@@ -111,6 +115,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${display.variable} ${sans.variable}`}>
+      <Script
+        id="consent-default"
+        strategy="beforeInteractive"
+        dangerouslySetInnerHTML={{ __html: CONSENT_DEFAULT_SCRIPT }}
+      />
       <GoogleTagManager gtmId={GTM_ID} />
       <body className="font-sans antialiased">
         <noscript>
@@ -125,6 +134,8 @@ export default function RootLayout({
         <JsonLd />
         {children}
         <GtmRouteTracker />
+        <PhoneClickTracker />
+        <ConsentBanner />
         {/* Soft delayed CTA — set ENABLE_CONSULTATION_PROMPT=false or remove this line to retract */}
         <ConsultationPrompt />
       </body>

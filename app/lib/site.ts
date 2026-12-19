@@ -73,4 +73,5 @@ export const NAV_ROUTES = [
   { path: "/testimonials", label: "Stories", changeFrequency: "weekly" as const, priority: 0.6 },
   { path: "/schedule", label: "Schedule", changeFrequency: "monthly" as const, priority: 0.9 },
   { path: "/contact", label: "Contact", changeFrequency: "monthly" as const, priority: 0.8 },
+  { path: "/privacy", label: "Privacy", changeFrequency: "yearly" as const, priority: 0.3 },
 ];

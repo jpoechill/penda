@@ -2,7 +2,7 @@
 export const GTM_ID = "GTM-P8QWVVQG";
 
 type SafeEvent = {
-  event: string;
+  event: "consultation_request" | "phone_click" | "virtual_page_view";
   page_path?: string;
   page_title?: string;
 };
@@ -21,11 +21,6 @@ const BLOCKED_KEYS = [
   "medication",
 ];
 
-declare global {
-  interface Window {
-    dataLayer?: Record<string, unknown>[];
-  }
-}
 
 /** Push a tracking event that never includes personal or care details. */
 export function pushGtmEvent(payload: SafeEvent) {

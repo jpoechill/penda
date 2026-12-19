@@ -22,6 +22,7 @@ const footerLinks = [
   { href: "/testimonials", label: "Stories" },
   { href: "/schedule", label: "Schedule a Visit" },
   { href: "/contact", label: "Contact" },
+  { href: "/privacy", label: "Privacy" },
 ];
 
 export default function Footer() {
