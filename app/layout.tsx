@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { Fraunces, Source_Sans_3 } from "next/font/google";
+import { GoogleTagManager } from "@next/third-parties/google";
 import ConsultationPrompt from "./components/ConsultationPrompt";
+import GtmRouteTracker from "./components/GtmRouteTracker";
 import JsonLd from "./components/JsonLd";
+import { GTM_ID } from "./lib/gtm";
 import {
   SITE_KEYWORDS,
   SITE_NAME,
@@ -108,9 +111,20 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${display.variable} ${sans.variable}`}>
+      <GoogleTagManager gtmId={GTM_ID} />
       <body className="font-sans antialiased">
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+            title="Google Tag Manager"
+          />
+        </noscript>
         <JsonLd />
         {children}
+        <GtmRouteTracker />
         {/* Soft delayed CTA — set ENABLE_CONSULTATION_PROMPT=false or remove this line to retract */}
         <ConsultationPrompt />
       </body>

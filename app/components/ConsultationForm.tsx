@@ -6,6 +6,7 @@ import {
   type FieldErrors,
   validateConsultationFields,
 } from "../lib/consultation";
+import { pushGtmEvent } from "../lib/gtm";
 import { SITE_EMAIL, SITE_PHONE, SITE_PHONE_TEL } from "../lib/site";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -92,6 +93,8 @@ export default function ConsultationForm() {
       form.reset();
       resetTiming();
       setStatus("success");
+      // Conversion only — no name, contact, notes, or care details.
+      pushGtmEvent({ event: "consultation_request" });
     } catch {
       setStatus("error");
       setErrorMessage("Network error. Please try again or call us.");
