@@ -2,7 +2,7 @@
 export const GTM_ID = "GTM-P8QWVVQG";
 
 type SafeEvent = {
-  event: "consultation_request" | "phone_click" | "virtual_page_view";
+  event: "generate_lead" | "phone_click" | "virtual_page_view";
   page_path?: string;
   page_title?: string;
 };

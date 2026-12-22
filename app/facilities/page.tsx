@@ -1,6 +1,6 @@
-import { redirect } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 
-/** Legacy /facilities URL  -  send visitors to the Portis home page. */
+/** Legacy /facilities URL — send visitors to the Portis home page. */
 export default function FacilitiesIndexPage() {
-  redirect("/facilities/portis");
+  permanentRedirect("/facilities/portis");
 }

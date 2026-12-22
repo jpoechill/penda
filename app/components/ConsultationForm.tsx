@@ -94,7 +94,7 @@ export default function ConsultationForm() {
       resetTiming();
       setStatus("success");
       // Conversion only — no name, contact, notes, or care details.
-      pushGtmEvent({ event: "consultation_request" });
+      pushGtmEvent({ event: "generate_lead" });
     } catch {
       setStatus("error");
       setErrorMessage("Network error. Please try again or call us.");
