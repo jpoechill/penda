@@ -1,4 +1,5 @@
 export const CONSENT_STORAGE_KEY = "penda-consent";
+export const CONSENT_OPEN_EVENT = "penda:open-consent";
 
 export type ConsentChoice = "granted" | "denied";
 
@@ -42,6 +43,11 @@ export function readStoredConsent(): ConsentChoice | null {
   } catch {
     return null;
   }
+}
+
+export function openConsentPreferences() {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(new Event(CONSENT_OPEN_EVENT));
 }
 
 export function updateConsent(choice: ConsentChoice) {

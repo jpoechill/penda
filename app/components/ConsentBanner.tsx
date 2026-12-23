@@ -2,13 +2,21 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { readStoredConsent, updateConsent } from "../lib/consent";
+import {
+  CONSENT_OPEN_EVENT,
+  readStoredConsent,
+  updateConsent,
+} from "../lib/consent";
 
 export default function ConsentBanner() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     setVisible(readStoredConsent() === null);
+
+    const openBanner = () => setVisible(true);
+    window.addEventListener(CONSENT_OPEN_EVENT, openBanner);
+    return () => window.removeEventListener(CONSENT_OPEN_EVENT, openBanner);
   }, []);
 
   if (!visible) return null;

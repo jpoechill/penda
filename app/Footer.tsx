@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import CookiePreferencesButton from "./components/CookiePreferencesButton";
 import { homeLocations } from "./lib/facilities";
 import {
   GOOGLE_REVIEW_URL,
@@ -155,6 +156,7 @@ export default function Footer() {
           <p>
             {SITE_NAME} © {new Date().getFullYear()}
           </p>
+          <CookiePreferencesButton className="w-fit text-left text-white/85 underline-offset-4 transition hover:text-white hover:underline" />
         </div>
       </div>
     </footer>
