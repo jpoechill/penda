@@ -1,5 +1,6 @@
 export const CONSENT_STORAGE_KEY = "penda-consent";
 export const CONSENT_OPEN_EVENT = "penda:open-consent";
+export const CONSENT_CHANGE_EVENT = "penda:consent-change";
 
 export type ConsentChoice = "granted" | "denied";
 
@@ -59,6 +60,7 @@ export function updateConsent(choice: ConsentChoice) {
   } catch {
     // Ignore private-mode storage failures; consent stays session-only.
   }
+  window.dispatchEvent(new Event(CONSENT_CHANGE_EVENT));
 }
 
 /** Inline boot script: defaults must run before GTM. */

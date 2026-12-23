@@ -39,7 +39,8 @@ export default function PrivacyPage() {
           <p className="prose-care">
             Optional analytics and advertising cookies stay off until you accept them in the privacy
             banner. You can decline and still use the site, call {SITE_PHONE}, or email {SITE_EMAIL}.
-            To change this later, use Cookie Preferences in the website footer.
+            To change this later, use Cookie Preferences in the website footer. The footer also shows
+            whether cookies are accepted or denied.
           </p>
         </div>
       </section>

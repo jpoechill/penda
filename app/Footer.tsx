@@ -152,7 +152,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-white/15 pt-8 text-sm text-white/65 md:flex-row md:items-center md:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-white/15 pt-8 text-sm text-white/65 md:flex-row md:items-center md:justify-between">
           <p>
             {SITE_NAME} © {new Date().getFullYear()}
           </p>
